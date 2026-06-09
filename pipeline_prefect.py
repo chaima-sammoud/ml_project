@@ -1,14 +1,11 @@
-"""
-pipeline_prefect.py
-===================
-Pipeline MLOps avec Prefect pour la prédiction du Churn Bancaire.
+"""python pipeline_prefect.py --flow all
+python pipeline_prefect.py --flow train
+python pipeline_prefect.py --flow evaluate
+python pipeline_prefect.py --flow code
+python pipeline_prefect.py --flow install
 
-Utilisation :
-    python pipeline_prefect.py --flow all
-    python pipeline_prefect.py --flow train
-    python pipeline_prefect.py --flow evaluate
-    python pipeline_prefect.py --flow code
-    python pipeline_prefect.py --flow install
+
+test
 """
 
 import argparse
@@ -46,6 +43,24 @@ def task_install_dependencies():
         raise RuntimeError("Echec installation")
 
     logger.info("Dépendances installées avec succès")
+
+
+@task(name="git-clone", log_prints=True)
+def task_git_clone():
+    logger = get_run_logger()
+    logger.info("Récupération du projet depuis GitHub...")
+
+    result = subprocess.run(
+        ["git", "pull"],
+        capture_output=True,
+        text=True,
+    )
+
+    logger.info(result.stdout or "Repo déjà à jour")
+    if result.returncode != 0:
+        logger.warning(f"Erreur git pull : {result.stderr}")
+
+    logger.info("Récupération terminée")
 
 
 @task(name="format-code", log_prints=True)
@@ -242,10 +257,11 @@ def flow_code():
 @flow(name="all", log_prints=True)
 def flow_all():
     task_install_dependencies()
-    task_format_code()  # ← ajouté
-    task_code_quality()  # ← ajouté
-    task_code_security()  # ← ajouté
-    task_unit_tests()  # ← ajouté
+    task_git_clone()
+    task_format_code()
+    task_code_quality()
+    task_code_security()
+    task_unit_tests()
     x_train, x_test, y_train, y_test = task_prepare_data()
     model = task_train_model(x_train, y_train)
     task_save_model(model)

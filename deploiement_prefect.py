@@ -10,7 +10,7 @@ async def main():
     deploy_all = await flow_all.ato_deployment(
         name="ml-pipeline-all",
         tags=["mlops", "full-pipeline"],
-        schedule=CronSchedule(cron="0 2 * * *", timezone="Africa/Tunis"),
+        schedule=CronSchedule(cron="0 3 * * *", timezone="Africa/Tunis"),
     )
 
     # flow train → chaque jour à 03h00
