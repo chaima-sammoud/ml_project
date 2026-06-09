@@ -1,0 +1,42 @@
+name: ML Pipeline CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: 1 - Checkout code
+        uses: actions/checkout@v3
+
+      - name: 2 - Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: 3 - Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: 4 - Format code (Black)
+        run: black model_pipeline.py main.py pipeline_prefect.py
+
+      - name: 5 - Code quality (Flake8)
+        run: |
+          flake8 --max-line-length=100 --ignore=E501,W503 \
+          model_pipeline.py main.py pipeline_prefect.py
+
+      - name: 6 - Security (Bandit)
+        run: |
+          bandit -ll -q \
+          model_pipeline.py main.py pipeline_prefect.py
+
+      - name: 7 - Unit tests (Pytest)
+        run: pytest test_model_pipeline.py -v
+
+      - name: 8 - Run ML pipeline
+        run: python pipeline_prefect.py --flow train
