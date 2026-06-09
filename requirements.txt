@@ -1,0 +1,23 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+jupyter
+mlflow
+fastapi
+uvicorn
+joblib
+
+prefect
+
+# Formatage du code
+black
+
+# Qualité du code
+flake8
+
+# Sécurité du code
+bandit
+
+# Tests unitaires
+pytest
