@@ -3,7 +3,7 @@ source venv/bin/activate
 
 python main.py --step all
 
-
+test
 
 Utilisation :
 python main.py --step all                         # Pipeline complet
