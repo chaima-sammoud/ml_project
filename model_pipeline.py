@@ -3,6 +3,8 @@ model_pipeline.py
 =================
 Fonctions modulaires pour le pipeline ML de prédiction du churn bancaire.
 Chaque fonction correspond à une étape précise du pipeline.
+echo "# CI/CD test automatique" 
+
 """
 
 import pandas as pd
@@ -22,7 +24,6 @@ import matplotlib.pyplot as plt
 # ─────────────────────────────────────────────
 # 1. PREPARE DATA
 # ─────────────────────────────────────────────
-
 
 def prepare_data(filepath: str, test_size: float = 0.2, random_state: int = 1):
     print("[1/4] Chargement des données ...")
